@@ -26,6 +26,7 @@ PAGES = {
     "researchprojects/project3/": "researchprojects/project3",
     "researchprojects/project4/": "researchprojects/project4",
     "publications/": "publications",
+    "stemday/": "stemday",
     "courses/": "courses",
     "software/": "software",
     "bio/": "bio",
@@ -70,6 +71,32 @@ def write_page(output_dir: Path, relative_dir: str, html: bytes) -> None:
     (target_dir / "index.html").write_bytes(html)
 
 
+def write_404_page(output_dir: Path) -> None:
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    repository_name = repository.split("/")[-1] if repository else ""
+    legacy_prefix = f"/{repository_name}" if repository_name else ""
+    html = f"""<!doctype html>
+<html lang=\"en\">
+<head>
+  <meta charset=\"utf-8\">
+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
+  <title>Page not found</title>
+</head>
+<body>
+  <main><h1>Page not found</h1><p><a href=\"/\">Return to the homepage</a></p></main>
+  <script>
+    const prefix = {legacy_prefix!r};
+    if (prefix && (location.pathname === prefix || location.pathname.startsWith(prefix + \"/\"))) {{
+      const path = location.pathname.slice(prefix.length) || \"/\";
+      location.replace(path + location.search + location.hash);
+    }}
+  </script>
+</body>
+</html>
+"""
+    (output_dir / "404.html").write_text(html, encoding="utf-8")
+
+
 def main() -> None:
     settings.ALLOWED_HOSTS = [*settings.ALLOWED_HOSTS, "testserver", "localhost", "127.0.0.1"]
 
@@ -91,6 +118,7 @@ def main() -> None:
     if STATIC_SOURCE_DIR.exists():
         shutil.copytree(STATIC_SOURCE_DIR, output_dir / "static", dirs_exist_ok=True)
 
+    write_404_page(output_dir)
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     custom_domain = os.environ.get("GITHUB_PAGES_CNAME", "").strip()

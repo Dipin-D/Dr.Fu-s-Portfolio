@@ -34,7 +34,9 @@ jobs:
       - name: Build static site
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_PAGES_CNAME: ${{ vars.GITHUB_PAGES_CNAME }}
+          # The custom domain serves this site from /, not /Dr.Fu-s-Portfolio/.
+          GITHUB_PAGES_CNAME: yujian-fu.com
+          GITHUB_PAGES_PREFIX: /
         run: python scripts/export_static.py
 
       - name: Configure Pages
