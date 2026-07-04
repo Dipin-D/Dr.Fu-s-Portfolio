@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI-Enhanced Programming Skills</title>
+    {% include 'includes/site_meta.html' %}
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
@@ -85,6 +86,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
 </head>
 <body class="bg-gray-900">
   <section class="relative h-[100vh] flex items-center justify-center text-center overflow-hidden">
@@ -93,14 +95,15 @@
     <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
 
     <!-- Back Button (absolute top-left, above blur) -->
-    <a href="{% url 'researchprojects' %}" 
-       class="absolute top-6 left-6 z-20 text-white bg-black/40 backdrop-blur-md px-4 py-2 rounded-lg hover:bg-black/60 transition">
-      ← Back to Research Projects
+    <a href="{% url 'researchprojects' %}" class="site-back-button">
+      ← Back to Research
     </a>
 
     <!-- Main Content -->
     <div class="relative z-10 max-w-4xl px-8 text-center">
       <img src="{% static 'project2.png' %}" 
+           alt="AI-enhanced programming skills project"
+           width="160" height="180" fetchpriority="high"
            style="width:160px; height:180px; object-fit:cover;" 
            class="mx-auto mb-8 drop-shadow-xl animate-pulse">
 
@@ -116,7 +119,7 @@
         </p>
       </p>
 
-      <a href="#overview" class="hero-button mt-10">
+      <a href="#overview" class="site-primary-button mt-10">
         Explore Project ↓
       </a>
     </div>
@@ -164,7 +167,7 @@
                 <div class="team-card">Zizwe Mtonga</div>
                 <div class="team-card">Olayiwola Ajibode</div>
                 <div class="team-card text-center">
-                    <a href="{% static 'AdvisingTool-Prashant.pdf' %}" target="_blank" class="text-[#2d727a] font-semibold underline hover:text-[#5d1d29]">
+                    <a href="{% static 'AdvisingTool-Prashant.pdf' %}" target="_blank" rel="noopener noreferrer" class="text-[#2d727a] font-semibold underline hover:text-[#5d1d29]">
                         Prashant Banjade
                     </a>
                 </div>
@@ -196,9 +199,9 @@
     </section>
 
     <!-- Back to top -->
-    <button onclick="window.scrollTo({top:0, behavior:'smooth'})"
-        class="fixed bottom-6 right-6 px-4 py-3 bg-indigo-600 rounded-full shadow-lg hover:bg-indigo-700 transition">
-        ↑
+    <button type="button" aria-label="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})"
+        class="scroll-top-button">
+        <span aria-hidden="true">↑</span>
     </button>
 
     <script>

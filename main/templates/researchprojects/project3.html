@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Change-Focused Faculty Learning Community</title>
+    {% include 'includes/site_meta.html' %}
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
@@ -111,19 +112,20 @@
             box-shadow: 0 0 8px rgba(0, 0, 0, 0.12) !important;
         }
     </style>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
 </head>
 <body class="bg-gray-900">
   <section class="relative h-[100vh] flex items-center justify-center text-center overflow-hidden">
     <canvas id="network-canvas" class="absolute inset-0"></canvas>
     <div class="absolute inset-0 bg-white/70 backdrop-blur-md"></div>
 
-    <a href="{% url 'researchprojects' %}" class="absolute top-8 left-8 z-20 text-[#1f2937] bg-white/60 backdrop-blur-lg px-5 py-2.5 rounded-full hover:bg-white/80 transition duration-300 ease-in-out">
-      ← Back
+    <a href="{% url 'researchprojects' %}" class="site-back-button">
+      ← Back to Research
     </a>
 
     <div class="relative z-10 max-w-5xl px-8 text-center pt-24">
       <div class="logo-container">
-        <img src="{% static 'project3.png' %}" alt="Logo 1" class="hero-logos">
+        <img src="{% static 'project3.png' %}" alt="Change-Focused Faculty Learning Community project" fetchpriority="high" class="hero-logos">
       </div>
 
       <h1 class="text-5xl sm:text-7xl md:text-8xl font-extrabold leading-tight text-[#212121] drop-shadow-lg">
@@ -183,7 +185,7 @@
 </p>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                     <div class="team-card text-center">
-                    <a href="{% static 'AI-and-Education-Research-Landscape-Esan-Oct3rd-2025.pdf' %}" target="_blank" class="text-[#2d727a] font-semibold underline hover:text-[#5d1d29]">
+                    <a href="{% static 'AI-and-Education-Research-Landscape-Esan-Oct3rd-2025.pdf' %}" target="_blank" rel="noopener noreferrer" class="text-[#2d727a] font-semibold underline hover:text-[#5d1d29]">
                         Toluwani Esan
                     </a>
                 </div>
@@ -208,8 +210,8 @@ Toluwani Esan, Yujian Fu. Research Studying Student Engagement for Active Learni
         </div>
     </section>
 
-    <button onclick="window.scrollTo({top:0, behavior:'smooth'})"
-        class="fixed bottom-8 right-8 px-5 py-4 bg-[#1d4272] rounded-full shadow-lg hover:bg-[#3b82f6] transition duration-300">
+    <button type="button" aria-label="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})"
+        class="scroll-top-button">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
         </svg>

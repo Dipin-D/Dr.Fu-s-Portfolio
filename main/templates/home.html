@@ -1,33 +1,23 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Dr. Fu{% endblock %}
 
+{% block site_header %}
+<section class="academic-header" aria-label="Site introduction">
+  <div class="academic-header-inner">
+    <h1>Dr. Yujian Fu</h1>
+    <p>Professor, Department of Electrical Engineering and Computer Science<br>Alabama A&amp;M University</p>
+  </div>
+</section>
+{% endblock %}
+
 {% block content %}
-{% load static %}
-<!-- Academic Header -->
-<header class="text-center py-5">
-  <img src="{% static 'dr.fu.PNG' %}" alt="Dr. Yujian Fu" 
-       class="rounded-circle border border-3 border-light shadow-sm mb-4" 
-       style="width:160px; height:160px; object-fit:cover;">
+<section class="profile-card" aria-label="Biography">
+  <img src="{% static 'dr.fu.PNG' %}" alt="Dr. Yujian Fu" width="220" height="258" fetchpriority="high" class="profile-photo">
 
-<header class="text-center mb-5">
-<h2 class="fw-bold mb-2" style="font-size:1.75rem;">Dr. Yujian Fu</h2>
-<div class="mx-auto rounded-pill" style="width:30%; max-width:200px; height:4px; background:linear-gradient(90deg,#0d6efd,#20c997);"></div>
-</header>
-<p class="fw-medium text-secondary mb-3" style="font-size:1.1rem;">
-  Professor, Department of Electrical Engineering and Computer Science <br>
-  Alabama A&M University
-</p>
-
-
-
-  <p class="text-muted mx-auto" style="max-width:750px; font-size:1rem; line-height:1.7;">
-    I am a Professor specializing in formal modeling, software engineering, and intelligent analysis of 
-    cyber-physical systems. My research group focuses on making deep learning and real-time systems more 
-    secure, robust, and interpretable through formal specification, verification, software architecture, 
-    and runtime assurance of embedded and intelligent systems.
+  <p class="profile-summary">
+    I am a Professor specializing in formal modeling, software engineering, and intelligent analysis of cyber-physical systems. My research group focuses on making deep learning and real-time systems more secure, robust, and interpretable through formal specification, verification, software architecture, and runtime assurance of embedded and intelligent systems.
   </p>
-</header>
-
-
+</section>
 {% endblock %}

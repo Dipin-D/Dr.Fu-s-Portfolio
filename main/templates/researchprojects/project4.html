@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ExpandAI: EXPERIENCE</title>
+    {% include 'includes/site_meta.html' %}
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@400;700&display=swap');
@@ -96,14 +97,16 @@
             box-shadow: 0 0 8px rgba(0, 0, 0, 0.12) !important;
         }
     </style>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
 </head>
 <body class="bg-gray-900">
     <div id="bg-effect"></div>
+    <a href="{% url 'researchprojects' %}" class="site-back-button">← Back to Research</a>
 
     <section class="relative min-h-screen flex items-center justify-center text-center overflow-visible">
         <div class="relative z-20 max-w-5xl px-8 text-center pt-24">
             <div class="logo-container">
-                <img src="{% static 'project4-2.png' %}" alt="NSF Logo" class="hero-logos">
+                <img src="{% static 'project4-2.png' %}" alt="ExpandAI EXPERIENCE project" fetchpriority="high" class="hero-logos">
             </div>
 
             <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold leading-tight text-white drop-shadow-lg">
@@ -115,17 +118,13 @@
     <img src="{% static 'NSF.jpg' %}" alt="NSF Logo" class="nsf-logo">
 </p>
 
-            <a href="#overview" class="inline-block mt-12 px-10 py-4 text-xl font-bold text-white bg-gradient-to-r from-[#1d4272] to-[#4ade80] rounded-full shadow-lg transition-all duration-400 hover:scale-105 hover:shadow-2xl">
+            <a href="#overview" class="site-primary-button mt-12">
                 Explore Project ↓
             </a>
         </div>
     </section>
 
     <section class="relative max-w-6xl mx-auto px-8 py-24 space-y-28 z-20">
-        <a href="{% url 'researchprojects' %}" class="absolute top-8 left-8 text-white bg-white/10 backdrop-blur-lg px-5 py-2.5 rounded-full hover:bg-white/20 transition duration-300">
-            ← Back
-        </a>
-        
         <div id="overview" class="glass-card animate-on-scroll">
             <h2 class="section-title">Project Summary</h2>
             <p>This project, ExpandAI: EXPERIENCE (EXPanding Education & Research in AI-ENabled Swarm Computing Evolution), seeks to establish Alabama A&M University (AAMU) as a leader in AI-enabled swarm robotics education and research. The primary goal is to build comprehensive capacity in swarm robotics by integrating research, curriculum development, and outreach. Objectives include:</p>
@@ -151,7 +150,7 @@
             <div class="space-y-8">
 
                 <div class="space-y-4">
-                    <h3 class="text-xl font-bold mb-3 text-sky-400">Publications</h3>
+                    <h3 class="text-xl font-bold mb-3 text-sky-400">Journal Articles</h3>
                     <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
                         <p class="text-gray-300 leading-relaxed">
                             <strong>Mercy Akinyemi</strong> and <strong>Yujian Fu</strong> (2026). <em>A study of embedded systems integrated with robotic platforms, demonstrating the transition from basic control to autonomous behavior.
@@ -164,11 +163,6 @@
                     </div>
                     <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
                         <p class="text-gray-300 leading-relaxed">
-                            <strong>Carlan Jackson</strong> (Dec 2025). <em>Machine Learning-based Drone Navigation and Sensor Mapping in Simulated 3D Environments</em>, Thesis, Alabama A&M University.
-                        </p>
-                    </div>
-                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                        <p class="text-gray-300 leading-relaxed">
                             <strong>Daniel Lambo</strong> and <strong>Yujian Fu</strong> (2026). <em>Integrating Explainable Sequence Prediction (LSTM+Attention) and Dynamic Knowledge Graphs for Adaptive Learning Path Generation in Intelligent Tutoring System</em>. <span>International Journal of Artificial Intelligence in Education</span>, 2026 (pending).
                         </p>
                     </div>
@@ -177,12 +171,26 @@
                             <strong>Heidary, Kaveh</strong> (2026). <em>Machine Learning Model Development for Classification of Audio Commands</em>, Journal on Artificial Intelligence, Vol. 8, No. 1, pp. 65–87.
                         </p>
                     </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold mb-3 text-sky-400">Conference Papers</h3>
                     <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
                         <p class="text-gray-300 leading-relaxed">
-                            <strong>Daniel Lambo</strong> and <strong>Ed Pearson</strong> (2025). <em>Fraudulent Digital Fingerprint: Developing a Dynamic Scam Detection Tool Through Machine Learning and Network Analysis</em>. SAM'25 - International Conference on Security and Management. Las Vegas, USA. <a href="https://doi.org/10.1007/978-3-032-22208-4_16" target="_blank" class="text-[#2d727a] font-semibold underline hover:text-[#5d1d29] break-all">https://doi.org/10.1007/978-3-032-22208-4_16</a>
+                            <strong>Daniel Lambo</strong> and <strong>Ed Pearson</strong> (2025). <em>Fraudulent Digital Fingerprint: Developing a Dynamic Scam Detection Tool Through Machine Learning and Network Analysis</em>. SAM'25 - International Conference on Security and Management. Las Vegas, USA. <a href="https://doi.org/10.1007/978-3-032-22208-4_16" target="_blank" rel="noopener noreferrer" class="text-[#2d727a] font-semibold underline hover:text-[#5d1d29] break-all">https://doi.org/10.1007/978-3-032-22208-4_16</a>
                         </p>
                     </div>
                 </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold mb-3 text-sky-400">Thesis</h3>
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <p class="text-gray-300 leading-relaxed">
+                            <strong>Carlan Jackson</strong> (Dec. 2025). <em>Machine Learning-based Drone Navigation and Sensor Mapping in Simulated 3D Environments</em>, Thesis, Alabama A&amp;M University.
+                        </p>
+                    </div>
+                </div>
+
                 <div>
                     <h3 class="text-xl font-bold mb-3 text-sky-400">AAMU STEM Day Posters</h3>
                     <p class="text-gray-300"><a href="{% url 'stemday' %}" class="text-sky-300 underline font-semibold hover:text-sky-400">View STEM Day posters and entries</a></p>
@@ -213,7 +221,7 @@
                     <p class="text-sm text-gray-200 mt-2">Senior</p>
                 </div>
                 <div class="bg-[#1d4272] p-6 rounded-xl font-bold text-white transition-all duration-300 hover:scale-105 hover:bg-[#3b82f6] shadow-md">
-                    <a href="{% static 'Presentation_YachtySmith.pptx' %}" target="_blank" class="underline text-sky-400 font-semibold hover:text-sky-600">
+                    <a href="{% static 'Presentation_YachtySmith.pptx' %}" target="_blank" rel="noopener noreferrer" class="underline text-sky-400 font-semibold hover:text-sky-600">
                         Yachty Smith - Presentation
                     </a>
                 </div>
@@ -249,7 +257,7 @@
 
     </section>
 
-    <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-8 right-8 p-4 bg-[#1d4272] rounded-full shadow-lg transition-all duration-300 hover:bg-[#4ade80] hover:scale-110">
+    <button type="button" aria-label="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="scroll-top-button">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
         </svg>
