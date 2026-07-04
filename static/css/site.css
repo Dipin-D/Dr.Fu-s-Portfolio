@@ -19,6 +19,12 @@ body {
     #f5f8fb !important;
 }
 
+/* Standalone research pages use dark, high-contrast visual themes. */
+body.site-dark-page {
+  color: #e5e7eb;
+  background: #0d0d1e !important;
+}
+
 .navbar {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 4px 20px rgba(7, 23, 37, 0.14) !important;
