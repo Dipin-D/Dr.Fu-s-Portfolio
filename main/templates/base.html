@@ -186,9 +186,9 @@ main {
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'home' %} active{% endif %}" href="{% url 'home' %}">Home</a></li>
           <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'researchprojects' %} active{% endif %}" href="{% url 'researchprojects' %}">Research</a></li>
-          <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'stemday' %} active{% endif %}" href="{% url 'stemday' %}">STEM Day</a></li>
           <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'publications' %} active{% endif %}" href="{% url 'publications' %}">Publications</a></li>
-          <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'courses' %} active{% endif %}" href="{% url 'courses' %}">Courses</a></li>
+          <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'stemday' %} active{% endif %}" href="{% url 'stemday' %}">STEM Day</a></li>
+          <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'courses' %} active{% endif %}" href="{% url 'courses' %}">Teachings</a></li>
           <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'software' %} active{% endif %}" href="{% url 'software' %}">Software</a></li>
           <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'bio' %} active{% endif %}" href="{% url 'bio' %}">Bio</a></li>
         </ul>
