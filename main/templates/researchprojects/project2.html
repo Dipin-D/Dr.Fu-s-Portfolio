@@ -87,6 +87,7 @@
         }
     </style>
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/meetings.css' %}">
 </head>
 <body class="site-dark-page bg-gray-900">
   <section class="relative h-[100vh] flex items-center justify-center text-center overflow-hidden">
@@ -196,6 +197,7 @@
                 </div>
             </div>
         </div>
+        {% include 'includes/project_meeting.html' %}
     </section>
 
     <!-- Back to top -->

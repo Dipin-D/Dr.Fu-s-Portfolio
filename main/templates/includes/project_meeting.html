@@ -1,0 +1,54 @@
+{% load static %}
+<section id="project-meetings" class="meeting-section" aria-labelledby="meeting-heading">
+  <header class="meeting-header">
+    <div>
+      <p class="meeting-eyebrow">Project meetings &amp; presentations</p>
+      <h2 id="meeting-heading">December 3, 2026</h2>
+      <p class="meeting-intro">Research updates, student presentations, and discussion with Dr. Yujian Fu.</p>
+    </div>
+    <span class="meeting-badge"><span aria-hidden="true"></span> Full meeting recording</span>
+  </header>
+
+  <div class="meeting-recording">
+    <div class="meeting-player-wrap">
+      <video class="meeting-player" controls playsinline preload="none"
+             poster="{% static 'meetings/december-2026/meeting-poster.svg' %}"
+             aria-label="December 3, 2026 research meeting, full recording, 1 hour 13 minutes">
+        <source src="{% static 'meetings/december-2026/research-meeting.mp4' %}" type="video/mp4">
+        Your browser does not support embedded video.
+        <a href="{% static 'meetings/december-2026/research-meeting.mp4' %}">Open the full meeting recording</a>.
+      </video>
+    </div>
+  </div>
+
+  {% if show_presentations %}
+  <div id="meeting-presentations" class="meeting-presentations">
+    <div class="meeting-subheading">
+      <h3>Student presentations</h3>
+      <p>Explore the research behind the presentations.</p>
+    </div>
+    <div class="meeting-presentation-grid">
+      <article class="meeting-presentation-card">
+        <span class="meeting-file-type">PDF presentation</span>
+        <h4>AutoPass: Autonomous Passability Profiling</h4>
+        <p>Daniel Lambo</p>
+        <a href="{% static 'meetings/december-2026/daniel-lambo-autopass.pdf' %}" target="_blank" rel="noopener noreferrer">View presentation <span aria-hidden="true">↗</span><span class="meeting-sr-only"> by Daniel Lambo (PDF, opens in a new tab)</span></a>
+      </article>
+      <article class="meeting-presentation-card">
+        <span class="meeting-file-type">PowerPoint presentation</span>
+        <h4>Autonomous QBot Navigation Using Residual Reinforcement Learning</h4>
+        <p>Mauyon Wusu</p>
+        <a href="{% static 'meetings/december-2026/mauyon-wusu-qbot-navigation.pptx' %}" download>Download slides <span aria-hidden="true">↓</span><span class="meeting-sr-only"> by Mauyon Wusu (PowerPoint)</span></a>
+      </article>
+      <article class="meeting-presentation-card">
+        <span class="meeting-file-type">PowerPoint presentation</span>
+        <h4>Programming and Motion Control of Bioloid</h4>
+        <p>Mercy Akinyemi</p>
+        <a href="{% static 'meetings/december-2026/mercy-akinyemi-bioloid.pptx' %}" download>Download slides <span aria-hidden="true">↓</span><span class="meeting-sr-only"> by Mercy Akinyemi (PowerPoint)</span></a>
+      </article>
+    </div>
+  </div>
+  {% else %}
+  <a class="meeting-related-link" href="{% url 'project1' %}#meeting-presentations">View student presentation files <span aria-hidden="true">→</span></a>
+  {% endif %}
+</section>

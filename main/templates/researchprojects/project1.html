@@ -116,6 +116,7 @@
         }
     </style>
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/meetings.css' %}">
 </head>
 <body class="site-dark-page antialiased">
     <a href="{% url 'researchprojects' %}" class="site-back-button">
@@ -265,6 +266,7 @@
                     <div class="team-card text-center">Alberto Shuford</div>
                 </div>
             </div>
+        {% include 'includes/project_meeting.html' with show_presentations=True %}
         </main>
                     
     </div>

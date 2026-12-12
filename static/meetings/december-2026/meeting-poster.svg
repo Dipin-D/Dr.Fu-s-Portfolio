@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1394" height="661" viewBox="0 0 1394 661">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071725"/><stop offset="1" stop-color="#183c47"/></linearGradient></defs>
+  <rect width="1394" height="661" fill="url(#bg)"/>
+  <g fill="none" stroke="#72c4b7" opacity="0.13"><circle cx="1230" cy="115" r="300"/><circle cx="1230" cy="115" r="220"/><circle cx="1230" cy="115" r="140"/><path d="M870 115h524M1230 0v480"/></g>
+  <rect x="88" y="118" width="64" height="5" rx="2" fill="#84cfc2"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="88" y="180" fill="#9dd8ce" font-size="23" letter-spacing="4">ALABAMA A&amp;M UNIVERSITY</text>
+    <text x="84" y="304" fill="#f5f8fa" font-size="76" font-weight="700">Research meeting</text>
+    <text x="88" y="367" fill="#bdcfda" font-size="31">Student presentations &amp; discussion</text>
+    <path d="M88 432h1218" stroke="#54727c" stroke-width="1"/>
+    <text x="88" y="494" fill="#e3edf2" font-size="27">December 3, 2026</text>
+    <text x="1306" y="494" fill="#9dd8ce" font-size="24" text-anchor="end">FULL RECORDING · 1 HR 13 MIN</text>
+  </g>
+</svg>
